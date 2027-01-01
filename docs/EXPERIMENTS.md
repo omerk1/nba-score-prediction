@@ -668,3 +668,9 @@ injury counts to the wrong game entirely.
   Back-to-back bias folds 4-5: −1.58/−1.69 → −0.36/−0.43. With team error, team excess SD 1.49 → 1.35 and 1.90 → 1.71. Coefficients (fold5 fit): back-to-back −1.7, games in 4 nights −3.1, rest ≈ 0, team error 0.06. Market benchmark (2025-26 test, 1,225 games), baseline → rest+team error: diff MAE 11.40 → 11.36, win accuracy 0.672 → 0.680, Brier 0.2071 → 0.2064.
 - **Conclusion**: passes. Rest + team error selected on validation. Charlotte/Clippers edges barely move (8.4 → 7.2, 6.9 → 6.9 pts); the layer fixes general biases, not those two. Not wired into `--protocol cv` (harness change, needs approval).
 - **Next**: shadow mode in serving (`residual_correction.enabled`, `docs/features/serving/residual_shadow.md`): shown and logged next to the live picks, review at 300 graded games.
+
+## preseason_prior (2026-11-13, folds 4-5 screen)
+
+- **Hypothesis**: early-season predictions lean on last season's form; preseason win totals (betting lines) carry roster changes the model can't see. Two variants: win-total features (home/away preseason win %, diff), and blending Elo at each season start toward a rating implied by the win total.
+- **Result** (val_score, baseline 1.3372 / 1.3526): win-total features 1.3372 / 1.3522; Elo season-start blend 1.3379 / 1.3516. Early-season diff MAE with the blend 10.18 → 10.10, 10.21 → 10.11.
+- **Conclusion**: rejected. Both inside noise; last season's form and Elo regression already carry most of what the lines say. Code not kept.

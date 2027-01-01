@@ -167,6 +167,14 @@ Write-up in `docs/EXPERIMENTS.md` (`residual_correction`).
 
 ---
 
+## Preseason win-total prior (rejected 2026-11-13)
+
+Preseason win totals as features, or as Elo's season-start rating. Flat on
+folds 4-5 (best fold −0.0010, inside noise). Code not kept; write-up in
+`docs/EXPERIMENTS.md` (`preseason_prior`).
+
+---
+
 ## Roster continuity (rejected 2026-11-05)
 
 Share of last season's top-8 rotation still playing, from `player_importance`
